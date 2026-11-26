@@ -9,13 +9,17 @@ function Hero() {
 
   useGSAP(
     () => {
-      gsap
-        .timeline({ defaults: { ease: 'power3.out' } })
-        .from('.hero-eyebrow', { opacity: 0, y: 16, duration: 0.8 })
-        .from('.hero-title', { opacity: 0, y: 40, duration: 1.1 }, '-=0.5')
-        .from('.hero-copy', { opacity: 0, y: 24, duration: 0.9 }, '-=0.7')
-        .from('.hero-cta', { opacity: 0, y: 16, duration: 0.8, stagger: 0.12 }, '-=0.6')
-        .from('.hero-visual', { opacity: 0, y: 60, scale: 0.96, duration: 1.4 }, '-=0.8')
+      const mm = gsap.matchMedia()
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap
+          .timeline({ defaults: { ease: 'power3.out' } })
+          .from('.hero-eyebrow', { opacity: 0, y: 16, duration: 0.8 })
+          .from('.hero-title', { opacity: 0, y: 40, duration: 1.1 }, '-=0.5')
+          .from('.hero-copy', { opacity: 0, y: 24, duration: 0.9 }, '-=0.7')
+          .from('.hero-cta', { opacity: 0, y: 16, duration: 0.8, stagger: 0.12 }, '-=0.6')
+          .from('.hero-visual', { opacity: 0, y: 60, scale: 0.96, duration: 1.4 }, '-=0.8')
+      })
     },
     { scope: container }
   )
