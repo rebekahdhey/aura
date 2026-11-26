@@ -2,6 +2,7 @@ import Hero from './components/Hero'
 import Navbar from './components/Navbar'
 import Design from './components/Design'
 import Sound from './components/Sound'
+import Specs from './components/Specs'
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
         <Hero />
         <Design />
         <Sound />
+        <Specs />
       </main>
     </div>
   )
